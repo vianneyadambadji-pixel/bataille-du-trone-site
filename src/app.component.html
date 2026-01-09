@@ -1,0 +1,104 @@
+<div class="min-h-screen flex flex-col bg-zinc-950 text-white">
+  <!-- Navigation -->
+  <nav class="sticky top-0 z-50 bg-zinc-900/95 backdrop-blur-sm border-b border-amber-500/30">
+    <div class="container mx-auto px-4">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a routerLink="/" class="flex items-center gap-2" (click)="closeMenu()">
+          <div class="w-10 h-10 bg-amber-500 rounded-full flex items-center justify-center">
+            <span class="text-zinc-900 font-bold text-xl">BT</span>
+          </div>
+          <span class="display-font text-2xl font-bold tracking-wider text-white">BATAILLE <span class="text-amber-500">DU TRÔNE</span></span>
+        </a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center space-x-8">
+          <a routerLink="/" routerLinkActive="text-amber-500" [routerLinkActiveOptions]="{exact: true}" class="hover:text-amber-400 transition-colors font-medium uppercase tracking-wide text-sm">Accueil</a>
+          <a routerLink="/tournoi" routerLinkActive="text-amber-500" class="hover:text-amber-400 transition-colors font-medium uppercase tracking-wide text-sm">Le Tournoi</a>
+          <a routerLink="/equipes" routerLinkActive="text-amber-500" class="hover:text-amber-400 transition-colors font-medium uppercase tracking-wide text-sm">Équipes</a>
+          <a routerLink="/matchs" routerLinkActive="text-amber-500" class="hover:text-amber-400 transition-colors font-medium uppercase tracking-wide text-sm">Matchs</a>
+          <a routerLink="/pronostics" routerLinkActive="text-amber-500" class="hover:text-amber-400 transition-colors font-medium uppercase tracking-wide text-sm">Pronostics</a>
+          <a routerLink="/media" routerLinkActive="text-amber-500" class="hover:text-amber-400 transition-colors font-medium uppercase tracking-wide text-sm">Médias</a>
+        </div>
+
+        <!-- CTA Button -->
+        <div class="hidden md:block">
+           <a routerLink="/pronostics" class="px-6 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-sm uppercase tracking-wider transition-colors">
+             Voter
+           </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button (click)="toggleMenu()" class="md:hidden p-2 text-amber-500 focus:outline-none">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            @if (!isMenuOpen()) {
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            } @else {
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            }
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Dropdown -->
+    @if (isMenuOpen()) {
+      <div class="md:hidden bg-zinc-900 border-t border-zinc-800">
+        <div class="flex flex-col p-4 space-y-4">
+          <a routerLink="/" (click)="closeMenu()" class="text-lg font-medium hover:text-amber-500">Accueil</a>
+          <a routerLink="/tournoi" (click)="closeMenu()" class="text-lg font-medium hover:text-amber-500">Le Tournoi</a>
+          <a routerLink="/equipes" (click)="closeMenu()" class="text-lg font-medium hover:text-amber-500">Équipes</a>
+          <a routerLink="/matchs" (click)="closeMenu()" class="text-lg font-medium hover:text-amber-500">Matchs</a>
+          <a routerLink="/pronostics" (click)="closeMenu()" class="text-lg font-medium hover:text-amber-500">Pronostics</a>
+          <a routerLink="/media" (click)="closeMenu()" class="text-lg font-medium hover:text-amber-500">Médias</a>
+          <a routerLink="/pronostics" (click)="closeMenu()" class="text-center py-3 bg-emerald-600 text-white font-bold uppercase rounded">Voter Maintenant</a>
+        </div>
+      </div>
+    }
+  </nav>
+
+  <!-- Main Content -->
+  <main class="flex-grow">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-black border-t border-zinc-800 pt-16 pb-8">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+        <div class="col-span-1 md:col-span-2">
+           <h3 class="display-font text-3xl font-bold text-white mb-4">BATAILLE <span class="text-amber-500">DU TRÔNE</span></h3>
+           <p class="text-zinc-400 mb-6 max-w-md">
+             Le plus grand tournoi de petits poteaux de la métropole. Célébrant le talent, la culture et l'esprit de communauté.
+           </p>
+           <div class="flex space-x-4">
+             <!-- Social Icons Mock -->
+             <div class="w-10 h-10 bg-zinc-800 rounded-full flex items-center justify-center hover:bg-amber-500 hover:text-black transition-colors cursor-pointer">FB</div>
+             <div class="w-10 h-10 bg-zinc-800 rounded-full flex items-center justify-center hover:bg-amber-500 hover:text-black transition-colors cursor-pointer">IG</div>
+             <div class="w-10 h-10 bg-zinc-800 rounded-full flex items-center justify-center hover:bg-amber-500 hover:text-black transition-colors cursor-pointer">YT</div>
+           </div>
+        </div>
+        <div>
+          <h4 class="text-white font-bold uppercase mb-4 tracking-wider">Liens Rapides</h4>
+          <ul class="space-y-2 text-zinc-400">
+            <li><a routerLink="/tournoi" class="hover:text-amber-500 transition-colors">À propos</a></li>
+            <li><a routerLink="/equipes" class="hover:text-amber-500 transition-colors">Équipes</a></li>
+            <li><a routerLink="/matchs" class="hover:text-amber-500 transition-colors">Calendrier</a></li>
+            <li><a routerLink="/contact" class="hover:text-amber-500 transition-colors">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-bold uppercase mb-4 tracking-wider">Contact</h4>
+          <ul class="space-y-2 text-zinc-400">
+            <li>Abidjan, Côte d'Ivoire</li>
+            <li>contact@batailledutrone.com</li>
+            <li>+225 07 00 00 00 00</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-zinc-800 pt-8 text-center text-zinc-500 text-sm">
+        &copy; 2024 Bataille du Trône. Tous droits réservés.
+      </div>
+    </div>
+  </footer>
+</div>
